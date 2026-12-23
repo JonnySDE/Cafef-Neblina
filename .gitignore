@@ -1,0 +1,29 @@
+# Entorno y credenciales
+.env
+.env.*
+*.pem
+*.key
+
+# Capturas, pruebas y respaldos locales
+capturas/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bak
+*.tmp
+*.orig
+*.log
+
+# Dependencias y artefactos locales
+node_modules/
+.impeccable/
+.vercel/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

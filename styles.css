@@ -1,0 +1,1543 @@
+/* ==========================================================================
+   Café Neblina — Dirección B (v2): Imprenta Botánica · Escaparate Protagonista
+   CSS + GSAP 3.15.1 · 1440x900, 768x1024 y 390x844 sin scroll horizontal
+   ========================================================================== */
+
+:root {
+  /* Papel y tintas base */
+  --paper: #f5efe4;
+  --paper-raised: #fbf7f0;
+  --paper-tinted: #e9dfd0;
+  --ink: #161412;
+  --ink-muted: #4a433b;
+
+  /* Tinta activa del escaparate */
+  --stage-bg: #c9451a;
+  --stage-deep: #8e2e0f;
+  --stamp-ink: #1d4ed8;
+
+  /* Tipografías SIL OFL */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, monospace;
+
+  /* Curvas (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Sombras cálidas con desenfoque real */
+  --shadow-card: 0 20px 48px rgba(22, 20, 18, 0.14);
+  --shadow-btn: 0 6px 16px rgba(22, 20, 18, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.58) 0%, transparent 44%),
+    radial-gradient(circle at 88% 86%, rgba(22, 20, 18, 0.04) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgba(201, 69, 26, 0.16);
+}
+
+::selection {
+  background-color: var(--stage-bg);
+  color: var(--paper-raised);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+.svg-defs-host {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper-raised);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 180ms var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Aviso visible de sitio de demostración en flujo normal */
+.demo-banner {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 16px;
+  background-color: var(--ink);
+  color: var(--paper-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.demo-banner-pill {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background-color: var(--stage-bg);
+  color: var(--paper-raised);
+  transition: background-color 280ms var(--ease-out);
+}
+
+.demo-banner-detail {
+  color: rgba(251, 247, 240, 0.9);
+}
+
+/* ==========================================================================
+   Estructura principal: primera pantalla protagonista
+   ========================================================================== */
+
+.page-shell {
+  width: 100%;
+  max-width: 1440px;
+  min-height: calc(100svh - 32px);
+  margin-inline: auto;
+  padding: 14px clamp(16px, 3.2vw, 44px) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Cabecera limpia y legible (sin microtextos)
+   ========================================================================== */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(22, 20, 18, 0.16);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 0.9;
+}
+
+.brand-cafe {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1.6px solid var(--ink);
+  border-radius: 5px;
+  transform: translateY(-3px);
+}
+
+.brand-neblina {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.5vw, 2.55rem);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.brand-sub {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.masthead-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.masthead-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    background-color: var(--paper-raised);
+    border-color: rgba(22, 20, 18, 0.3);
+  }
+}
+
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--paper-raised);
+  border: 1.5px solid rgba(22, 20, 18, 0.18);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1b6649;
+}
+
+.seal-mobile-slot {
+  display: none;
+}
+
+.brand-seal-svg {
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(22, 20, 18, 0.14));
+  will-change: transform;
+}
+
+.seal-ring-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  fill: var(--ink);
+}
+
+/* ==========================================================================
+   Cartel protagonista a todo lo ancho (sin división texto/imagen clásica)
+   ========================================================================== */
+
+.poster-hero {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sello tipográfico grande estampado sobre la esquina superior derecha del cartel */
+.poster-seal-stamp {
+  position: absolute;
+  top: -28px;
+  right: 28px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.botanical-deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  will-change: transform;
+}
+
+.botanical-deco--left {
+  bottom: -20px;
+  left: -24px;
+  width: 86px;
+  height: auto;
+}
+
+.poster-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  border: 1.85px solid var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+/* Escenario cromático protagonista */
+.drink-stage {
+  position: relative;
+  flex: 1;
+  min-height: clamp(430px, 56vh, 540px);
+  border-top-left-radius: calc(var(--radius-lg) - 2px);
+  border-top-right-radius: calc(var(--radius-lg) - 2px);
+  border-bottom: 1.85px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.drink-stage:focus-visible {
+  outline-offset: -4px;
+}
+
+.stage-backdrop {
+  position: absolute;
+  inset: 0;
+  border-top-left-radius: calc(var(--radius-lg) - 2px);
+  border-top-right-radius: calc(var(--radius-lg) - 2px);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.stage-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-color: var(--stage-bg);
+}
+
+.stage-bg-wipe {
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.stage-grain {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 60% 48%, rgba(255, 255, 255, 0.18) 0%, transparent 56%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(22, 20, 18, 0.05) 0px,
+      rgba(22, 20, 18, 0.05) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  pointer-events: none;
+}
+
+.stage-watermark-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage-watermark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(11rem, 24vw, 22rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: rgba(251, 247, 240, 0.13);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.reg-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(251, 247, 240, 0.48);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.reg-mark--tl {
+  top: 14px;
+  left: 14px;
+  border-width: 1.6px 0 0 1.6px;
+}
+.reg-mark--tr {
+  top: 14px;
+  right: 14px;
+  border-width: 1.6px 1.6px 0 0;
+}
+.reg-mark--bl {
+  bottom: 14px;
+  left: 14px;
+  border-width: 0 0 1.6px 1.6px;
+}
+.reg-mark--br {
+  bottom: 14px;
+  right: 14px;
+  border-width: 0 1.6px 1.6px 0;
+}
+
+/* Titular integrado audazmente dentro del cartel cromático */
+.poster-headline-overlay {
+  position: absolute;
+  top: clamp(24px, 3vh, 36px);
+  left: clamp(28px, 3vw, 44px);
+  z-index: 3;
+  max-width: 46%;
+  pointer-events: none;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.9rem, 6vw, 5.75rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--paper-raised);
+  text-shadow: 0 8px 24px rgba(22, 20, 18, 0.22);
+}
+
+.title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-edition-badge {
+  margin: 12px 0 0;
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: rgba(22, 20, 18, 0.28);
+  border: 1px solid rgba(251, 247, 240, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--paper-raised);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Abanico de gran escala de las 3 bebidas SVG */
+.drinks-deck {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  border-top-left-radius: calc(var(--radius-lg) - 2px);
+  border-top-right-radius: calc(var(--radius-lg) - 2px);
+}
+
+.drink-figure {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(330px, 30vw, 430px);
+  height: clamp(370px, 34vw, 482px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: center 78%;
+  will-change: transform, opacity;
+}
+
+.drink-figure:focus-visible {
+  outline: 2.5px solid var(--paper-raised);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.drink-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 20px 30px rgba(22, 20, 18, 0.28));
+}
+
+.drink-svg > g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.drink-figure[data-index="0"] {
+  z-index: 6;
+}
+.drink-figure[data-index="1"] {
+  z-index: 2;
+  opacity: 0.78;
+}
+.drink-figure[data-index="2"] {
+  z-index: 2;
+  opacity: 0.78;
+}
+
+/* Flechas táctiles laterales */
+.stage-arrow {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.8px solid var(--ink);
+  background: var(--paper-raised);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(22, 20, 18, 0.2);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.stage-arrow--prev {
+  left: 22px;
+}
+
+.stage-arrow--next {
+  right: 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-arrow:hover {
+    background: var(--ink);
+    color: var(--paper-raised);
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+.stage-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* ==========================================================================
+   Barra inferior unificada del cartel (acciones + ficha de bebida)
+   ========================================================================== */
+
+.poster-dock {
+  padding: 20px 28px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.dock-cafe {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 28px;
+  border-right: 1.5px solid rgba(22, 20, 18, 0.14);
+}
+
+.dock-copy {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.prov-badge {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1.7px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.96875rem;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 180ms var(--ease-out),
+    border-color 200ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--paper-raised);
+  box-shadow: var(--shadow-btn);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--stage-bg);
+    border-color: var(--stage-bg);
+    box-shadow: 0 10px 22px rgba(22, 20, 18, 0.18);
+  }
+  .btn-primary:hover .btn-icon {
+    transform: translateX(3px);
+  }
+}
+
+.btn-secondary {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background-color: var(--paper-tinted);
+  }
+}
+
+.btn-icon {
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-out);
+}
+
+.dock-drink {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.drink-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.drink-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(22, 20, 18, 0.24);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.drink-pill:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drink-pill:not(.is-active):hover {
+    border-color: var(--ink);
+    background: var(--paper-tinted);
+  }
+}
+
+.drink-pill.is-active {
+  background: var(--stage-bg);
+  border-color: var(--stage-bg);
+  color: var(--paper-raised);
+}
+
+.pill-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.drink-ledger {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  will-change: opacity, transform, filter;
+}
+
+.ledger-main {
+  min-width: 0;
+}
+
+.drink-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 2.5vw, 2.45rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.drink-notes {
+  margin: 5px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.ledger-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.drink-serve {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.drink-price {
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1.3px solid rgba(22, 20, 18, 0.22);
+}
+
+/* ==========================================================================
+   Paneles laterales accesibles (Menú con imágenes + Mapa interactivo)
+   ========================================================================== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(22, 20, 18, 0.48);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+}
+
+.sheet-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(540px, 100vw);
+  background: var(--paper-raised);
+  border-left: 1.8px solid var(--ink);
+  box-shadow: -16px 0 40px rgba(22, 20, 18, 0.18);
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform 280ms var(--ease-out);
+}
+
+.sheet-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1.5px solid rgba(22, 20, 18, 0.16);
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 900;
+  line-height: 0.92;
+}
+
+.drawer-sub {
+  margin: 6px 0 0;
+  font-size: 0.84375rem;
+  color: var(--ink-muted);
+}
+
+.drawer-close {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.6px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drawer-close:hover {
+    background: var(--ink);
+    color: var(--paper-raised);
+  }
+}
+
+.drawer-close:active {
+  transform: scale(0.95);
+}
+
+.drawer-body {
+  padding: 18px 24px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Filtros y tarjetas con imágenes en Ver el menú */
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  appearance: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(22, 20, 18, 0.25);
+  background: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-raised);
+}
+
+.menu-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-card[hidden] {
+  display: none;
+}
+
+.menu-card-btn,
+.menu-card-static {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(22, 20, 18, 0.2);
+  background: var(--paper);
+  text-align: left;
+}
+
+.menu-card-btn {
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 140ms var(--ease-out), background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-card-btn:hover {
+    border-color: var(--ink);
+    background: var(--paper-tinted);
+  }
+}
+
+.menu-card-btn:active {
+  transform: scale(0.985);
+}
+
+.menu-thumb {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.menu-thumb--cortado {
+  background: #c9451a;
+}
+.menu-thumb--tonico {
+  background: #1b6649;
+}
+.menu-thumb--olla {
+  background: #2b2e83;
+}
+.menu-thumb--barra {
+  background: #e5d6be;
+}
+.menu-thumb--pan {
+  background: #d99f62;
+}
+
+.menu-thumb svg {
+  display: block;
+  width: 78px;
+  height: 78px;
+}
+
+.menu-card-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menu-item-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.menu-item-price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.menu-item-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.menu-item-meta,
+.menu-item-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--stage-bg);
+}
+
+.menu-item-tag {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.drawer-footnote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1.3px solid rgba(22, 20, 18, 0.18);
+  font-size: 0.84375rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Mapa interactivo con identidad de Café Neblina
+   ========================================================================== */
+
+.interactive-map-shell {
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 1.6px solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--paper-raised);
+  border-bottom: 1.4px solid rgba(22, 20, 18, 0.16);
+}
+
+.map-compass-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.map-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-ctrl-btn {
+  appearance: none;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 120ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .map-ctrl-btn:hover {
+    background: var(--ink);
+    color: var(--paper-raised);
+  }
+}
+
+.map-ctrl-btn:active {
+  transform: scale(0.95);
+}
+
+.map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 520 / 310;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  background: #efe6d7;
+}
+
+.map-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.map-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-street-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink-muted);
+}
+
+.map-landmark {
+  cursor: pointer;
+}
+
+.map-landmark-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.map-pin-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.map-route-path {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.map-route-path.is-active {
+  opacity: 1;
+}
+
+.map-route-bar {
+  padding: 12px;
+  background: var(--paper-raised);
+  border-top: 1.4px solid rgba(22, 20, 18, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.route-chip {
+  appearance: none;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1.4px solid rgba(22, 20, 18, 0.25);
+  background: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.route-chip.is-active {
+  background: var(--stage-bg);
+  border-color: var(--stage-bg);
+  color: var(--paper-raised);
+}
+
+.map-route-info {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.location-details {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loc-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.loc-row dd {
+  margin: 3px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.location-actions .btn {
+  flex: 1 1 200px;
+  white-space: normal;
+  text-align: center;
+}
+
+.copy-feedback {
+  margin: -6px 0 0;
+  min-height: 1.25rem;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--stage-bg);
+}
+
+/* ==========================================================================
+   Tablet (768x1024)
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .poster-headline-overlay {
+    max-width: 52%;
+  }
+
+  .poster-dock {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dock-cafe {
+    padding-right: 0;
+    padding-bottom: 16px;
+    border-right: 0;
+    border-bottom: 1.4px solid rgba(22, 20, 18, 0.14);
+  }
+}
+
+@media (max-width: 900px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .drink-stage {
+    min-height: 440px;
+  }
+
+  .drink-figure {
+    width: 310px;
+    height: 348px;
+  }
+}
+
+/* ==========================================================================
+   Móvil (390x844) — Bebida principal completa SIN hacer scroll + texto conciso
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .demo-banner {
+    min-height: 28px;
+    padding: 4px 12px;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  .demo-banner-detail {
+    display: none;
+  }
+
+  .page-shell {
+    padding: 8px 14px 10px;
+    gap: 8px;
+    min-height: calc(100svh - 28px);
+  }
+
+  .masthead {
+    padding-bottom: 6px;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-cafe {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    transform: translateY(-2px);
+  }
+
+  .brand-neblina {
+    font-size: 1.8rem;
+  }
+
+  .brand-sub {
+    display: block;
+    font-size: 0.8125rem;
+  }
+
+  .masthead-nav,
+  .open-status,
+  .poster-seal-stamp,
+  .botanical-deco--left {
+    display: none;
+  }
+
+  .seal-mobile-slot {
+    display: block;
+  }
+
+  .poster-card {
+    border-radius: 18px;
+  }
+
+  .drink-stage {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: 354px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    align-items: flex-end;
+  }
+
+  .stage-backdrop,
+  .drinks-deck {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+
+  .poster-headline-overlay {
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 10.2vw, 2.7rem);
+    line-height: 0.88;
+  }
+
+  .hero-edition-badge {
+    margin: 2px 0 0;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .drink-figure {
+    width: 232px;
+    height: 260px;
+  }
+
+  .stage-arrow {
+    top: 62%;
+    width: 44px;
+    height: 44px;
+  }
+
+  .stage-arrow--prev {
+    left: 8px;
+  }
+
+  .stage-arrow--next {
+    right: 8px;
+  }
+
+  .reg-mark--tl {
+    top: 8px;
+    left: 8px;
+  }
+  .reg-mark--tr {
+    top: 8px;
+    right: 8px;
+  }
+  .reg-mark--bl {
+    bottom: 8px;
+    left: 8px;
+  }
+  .reg-mark--br {
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .poster-dock {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .dock-drink {
+    gap: 10px;
+  }
+
+  .drink-pills {
+    gap: 6px;
+  }
+
+  .drink-pill {
+    min-height: 40px;
+    padding: 6px 6px;
+    font-size: 0.84375rem;
+    gap: 5px;
+  }
+
+  .pill-num {
+    font-size: 0.75rem;
+  }
+
+  .drink-ledger {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .drink-name {
+    font-size: 1.75rem;
+  }
+
+  .drink-notes {
+    margin-top: 2px;
+    font-size: 0.875rem;
+    line-height: 1.32;
+  }
+
+  .ledger-meta {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .drink-serve,
+  .drink-price {
+    font-size: 0.78rem;
+  }
+
+  .drink-price {
+    padding: 3px 8px;
+  }
+
+  .dock-cafe {
+    padding: 10px 0 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 1.3px solid rgba(22, 20, 18, 0.14);
+    gap: 10px;
+  }
+
+  .dock-copy {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .prov-badge {
+    font-size: 0.78rem;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+
+  .location-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: movimiento reducido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .btn,
+  .nav-link,
+  .stage-arrow,
+  .drink-pill,
+  .sheet-drawer,
+  .drawer-backdrop {
+    transition-duration: 120ms !important;
+  }
+
+  .btn:hover .btn-icon {
+    transform: none;
+  }
+}
